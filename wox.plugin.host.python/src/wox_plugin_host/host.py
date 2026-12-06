@@ -11,6 +11,7 @@ from . import logger
 from .constants import PLUGIN_JSONRPC_TYPE_REQUEST, PLUGIN_JSONRPC_TYPE_RESPONSE
 from .plugin_manager import close_current_connection, set_current_connection, waiting_for_response
 from .jsonrpc import handle_request_from_wox
+from .websocket_server import create_plugin_websocket_server
 
 
 def _clean_for_serialization(obj: Any) -> Any:
@@ -126,5 +127,5 @@ async def handler(websocket: ServerConnection) -> None:
 async def start_websocket(websocket_port: int) -> None:
     """Start WebSocket server"""
     await logger.info(str(uuid.uuid4()), "start websocket server")
-    async with websockets.serve(handler, "", websocket_port):
+    async with create_plugin_websocket_server(handler, websocket_port):
         await asyncio.Future()  # run forever

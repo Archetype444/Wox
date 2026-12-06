@@ -2,10 +2,58 @@ package util
 
 import (
 	"archive/zip"
+	"errors"
 	"os"
 	"path/filepath"
 	"testing"
+
+	"github.com/saracen/fastzip"
 )
+
+// TestUnzipContainsExistingSymlink covers the pre-existing-link archive escape.
+func TestUnzipContainsExistingSymlink(t *testing.T) {
+	destination := t.TempDir()
+	outside := t.TempDir()
+	if err := os.Symlink(outside, filepath.Join(destination, "link")); err != nil {
+		t.Skipf("symlinks unavailable: %v", err)
+	}
+	source := writeTestZip(t, map[string]string{"link/private.txt": "overwritten"})
+	err := Unzip(source, destination)
+	if !errors.Is(err, fastzip.ErrSymlinkEscapesChroot) {
+		t.Fatalf("expected a contained extraction error, got %v", err)
+	}
+	if _, err := os.Stat(filepath.Join(outside, "private.txt")); !os.IsNotExist(err) {
+		t.Fatalf("archive wrote outside the destination: %v", err)
+	}
+}
+
+// TestUnzipRejectsEscapingSymlink prevents one archive from preparing a later escape.
+func TestUnzipRejectsEscapingSymlink(t *testing.T) {
+	source := filepath.Join(t.TempDir(), "symlink.wox")
+	file, err := os.Create(source)
+	if err != nil {
+		t.Fatal(err)
+	}
+	writer := zip.NewWriter(file)
+	header := &zip.FileHeader{Name: "link", Method: zip.Store}
+	header.SetMode(os.ModeSymlink | 0777)
+	entry, err := writer.CreateHeader(header)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err = entry.Write([]byte("../../outside")); err != nil {
+		t.Fatal(err)
+	}
+	if err = writer.Close(); err != nil {
+		t.Fatal(err)
+	}
+	if err = file.Close(); err != nil {
+		t.Fatal(err)
+	}
+	if err := Unzip(source, t.TempDir()); !errors.Is(err, fastzip.ErrSymlinkEscapesChroot) {
+		t.Fatalf("expected rejection of an escaping symlink, got %v", err)
+	}
+}
 
 // TestUnzipWindowsSeparators reproduces plugin packages built with Windows paths.
 func TestUnzipWindowsSeparators(t *testing.T) {

@@ -1,5 +1,5 @@
 import "winston-daily-rotate-file"
-import { WebSocketServer } from "ws"
+import { createPluginWebSocketServer } from "./websocketServer"
 import { closeCurrentConnection, setCurrentConnection, waitingForResponse } from "./connection"
 import { handleRequestFromWox,PluginJsonRpcTypeRequest, PluginJsonRpcTypeResponse } from "./jsonrpc"
 import { logger } from "./logger"
@@ -40,7 +40,7 @@ setInterval(() => {
   }
 }, 1000)
 
-const wss = new WebSocketServer({ port: Number.parseInt(port) })
+const wss = createPluginWebSocketServer(Number.parseInt(port))
 wss.on("connection", function connection(ws) {
   setCurrentConnection(ws)
   logger.updateWebSocket(ws)

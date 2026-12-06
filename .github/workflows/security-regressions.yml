@@ -1,0 +1,69 @@
+name: Security regressions
+on:
+  push:
+    branches: [master]
+    paths: ['wox.core/**', 'wox.plugin.host.nodejs/**', 'wox.plugin.nodejs/**', 'wox.plugin.host.python/**', 'wox.plugin.python/**', '.github/workflows/security-regressions.yml']
+  pull_request:
+    paths: ['wox.core/**', 'wox.plugin.host.nodejs/**', 'wox.plugin.nodejs/**', 'wox.plugin.host.python/**', 'wox.plugin.python/**', '.github/workflows/security-regressions.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
+        with:
+          go-version-file: wox.core/go.mod
+          cache-dependency-path: wox.core/go.sum
+      - name: Install native compile dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pkg-config libgtk-3-dev libsecret-1-dev libx11-dev libxfixes-dev libxi-dev libxrandr-dev libxkbcommon-dev libxkbcommon-x11-dev libxtst-dev libkeybinder-3.0-dev libpipewire-0.3-dev
+      - name: Prepare embedded resources
+        run: make ensure-resources
+      - name: Verify archive containment and network policy
+        working-directory: wox.core
+        run: |
+          go test util/zip.go util/zip_test.go -v
+          go test ./network
+      - name: Compile application packages with updated dependencies
+        working-directory: wox.core
+        run: go test -tags sqlite_fts5 ./... -run '^$'
+      - name: Check reachable Go vulnerabilities
+        working-directory: wox.core
+        run: go run golang.org/x/vuln/cmd/govulncheck@v1.10.0 -tags sqlite_fts5 ./...
+  node:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - run: npm install --global pnpm@12.6.0 --ignore-scripts
+      - name: Build the local SDK
+        working-directory: wox.plugin.nodejs
+        run: pnpm install --frozen-lockfile --ignore-scripts && pnpm run build
+      - name: Verify and package the plugin host
+        working-directory: wox.plugin.host.nodejs
+        run: pnpm install --frozen-lockfile --ignore-scripts && pnpm test && pnpm run build
+  python:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        websockets: ['14.1', '16.0']
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - run: python -m pip install loguru==0.7.3 websockets==${{ matrix.websockets }}
+      - name: Verify host protocol and connection boundaries
+        working-directory: wox.plugin.host.python
+        env:
+          PYTHONPATH: ${{ github.workspace }}/wox.plugin.host.python/src:${{ github.workspace }}/wox.plugin.python/src
+        run: python -m unittest discover -s tests -v
