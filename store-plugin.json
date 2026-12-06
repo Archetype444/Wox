@@ -241,7 +241,7 @@
     "Id": "36fa2371-144c-4f53-98bb-874f77b21849",
     "Name": "Mole",
     "Author": "qianlifeng",
-    "Version": "0.0.2",
+    "Version": "1.0.0",
     "MinWoxVersion": "2.0.0",
     "Runtime": "python",
     "Description": "Dig deep like a mole to optimize you Mac",
@@ -255,7 +255,7 @@
       "Darwin"
     ],
     "DateCreated": "2025-11-26 22:15:00",
-    "DateUpdated": "2026-04-27 06:50:15"
+    "DateUpdated": "2026-12-06 23:53:10"
   },
   {
     "Id": "d4cf7d41-5cc2-4c21-8ee6-fbd6ca950c6a",
@@ -397,7 +397,7 @@
     "Id": "407fdbba-bdab-4bc1-aa09-b46e811155a6",
     "Name": "LocalSend",
     "Author": "qianlifeng",
-    "Version": "0.0.1",
+    "Version": "0.1.5",
     "MinWoxVersion": "2.0.0",
     "Runtime": "nodejs",
     "Description": "i18n:plugin_description",
@@ -413,7 +413,7 @@
       "linux"
     ],
     "DateCreated": "2026-01-02 22:40:00",
-    "DateUpdated": "2026-01-02 22:40:00",
+    "DateUpdated": "2026-12-06 23:53:12",
     "I18n": {
       "en_US": {
         "plugin_description": "Share files via LocalSend protocol"
@@ -542,7 +542,7 @@
     "Id": "2f326a0c-cd9f-4ddf-9b45-f8abf082283f",
     "Name": "i18n:plugin_name",
     "Author": "Wox-launcher",
-    "Version": "0.6.1",
+    "Version": "0.8.0",
     "MinWoxVersion": "2.0.0",
     "Runtime": "nodejs",
     "Description": "i18n:plugin_desc",
@@ -558,7 +558,7 @@
       "Linux"
     ],
     "DateCreated": "2026-03-08 15:56:00",
-    "DateUpdated": "2026-09-19 03:06:29",
+    "DateUpdated": "2026-12-06 23:53:15",
     "I18n": {
       "en_US": {
         "plugin_name": "AI Quota",
@@ -606,7 +606,7 @@
     "Id": "6dd42f91-009d-4d14-909c-97f25454eea7",
     "Name": "i18n:plugin_name",
     "Author": "qianlifeng",
-    "Version": "0.0.4",
+    "Version": "0.1.1",
     "MinWoxVersion": "2.0.0",
     "Runtime": "nodejs",
     "Description": "i18n:plugin_description",
@@ -622,7 +622,7 @@
       "Linux"
     ],
     "DateCreated": "2026-03-18 11:14:02",
-    "DateUpdated": "2026-03-19 12:09:13",
+    "DateUpdated": "2026-12-06 23:53:16",
     "I18n": {
       "en_US": {
         "plugin_name": "Awake",
@@ -680,7 +680,7 @@
     "Id": "6987b7b1-89da-41ef-bab3-d1ba2e3daba0",
     "Name": "Everything",
     "Author": "qianlifeng",
-    "Version": "0.1.3",
+    "Version": "0.1.4",
     "MinWoxVersion": "2.0.0",
     "Runtime": "nodejs",
     "Description": "Search files with Everything on Windows",
@@ -694,7 +694,7 @@
       "Windows"
     ],
     "DateCreated": "2026-04-22 20:40:30",
-    "DateUpdated": "2026-10-05 08:30:20"
+    "DateUpdated": "2026-12-06 23:53:17"
   },
   {
     "Id": "0057ebd4-1a85-4653-8bfa-d51557c0c7a1",
@@ -732,7 +732,7 @@
     "Id": "263fa95c-db99-4dc8-be68-784b5ae421f8",
     "Name": "i18n:plugin_name",
     "Author": "stmluyuer",
-    "Version": "0.1.1",
+    "Version": "0.1.8",
     "MinWoxVersion": "2.0.0",
     "Runtime": "nodejs",
     "Description": "i18n:plugin_description",
@@ -752,7 +752,7 @@
       "Linux"
     ],
     "DateCreated": "2026-04-28 13:05:57",
-    "DateUpdated": "2026-09-24 03:06:45",
+    "DateUpdated": "2026-12-06 23:53:18",
     "I18n": {
       "en_US": {
         "plugin_name": "LuxTranslate",
@@ -800,7 +800,7 @@
     "Id": "ea521bb8-4414-44be-bf42-4b2851ae32ad",
     "Name": "i18n:plugin_name",
     "Author": "qianlifeng",
-    "Version": "0.0.1",
+    "Version": "0.1.0",
     "MinWoxVersion": "2.0.0",
     "Runtime": "nodejs",
     "Description": "i18n:plugin_description",
@@ -816,7 +816,7 @@
       "Linux"
     ],
     "DateCreated": "2026-05-06 19:48:30",
-    "DateUpdated": "2026-05-06 19:48:30",
+    "DateUpdated": "2026-12-06 23:53:19",
     "I18n": {
       "en_US": {
         "plugin_name": "RImage",
@@ -1014,7 +1014,7 @@
     "Id": "c3e8a7d2-4b1f-4e6a-9d2c-8f5a1b0e7c34",
     "Name": "i18n:plugin_name",
     "Author": "qianlifeng",
-    "Version": "1.0.0",
+    "Version": "1.1.0",
     "MinWoxVersion": "2.0.0",
     "Runtime": "script",
     "Description": "i18n:plugin_description",
@@ -1028,7 +1028,7 @@
       "Windows"
     ],
     "DateCreated": "2026-09-01 22:55:00",
-    "DateUpdated": "2026-09-01 22:55:00",
+    "DateUpdated": "2026-12-06 23:53:21",
     "I18n": {
       "en_US": {
         "plugin_name": "Scoop",
@@ -1204,7 +1204,7 @@
     "Id": "9d7b4e96-a81d-44a3-a75a-bc828cf5668e",
     "Name": "i18n:plugin_name",
     "Author": "Myraxion",
-    "Version": "1.1.0",
+    "Version": "1.2.0",
     "MinWoxVersion": "2.4.2",
     "Runtime": "python",
     "Description": "i18n:plugin_description",
@@ -1220,7 +1220,7 @@
       "Linux"
     ],
     "DateCreated": "2026-09-05 22:20:00",
-    "DateUpdated": "2026-09-07 17:12:53",
+    "DateUpdated": "2026-12-06 23:53:22",
     "I18n": {
       "en_US": {
         "plugin_name": "Linkding",
