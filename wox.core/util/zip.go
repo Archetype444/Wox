@@ -11,7 +11,8 @@ import (
 
 // Unzip accepts Windows-authored entry separators on every supported platform.
 func Unzip(source, destination string) error {
-	e, err := fastzip.NewExtractor(source, destination)
+	// Plugin archives must not create links that escape into the user's files.
+	e, err := fastzip.NewExtractor(source, destination, fastzip.WithExtractorSymlinkPolicy(fastzip.SymlinkPolicyContain))
 	if err != nil {
 		return err
 	}

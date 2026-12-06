@@ -6,12 +6,12 @@
     "type": "git",
     "url": "https://github.com/Wox-launcher/Wox.git"
   },
-    "scripts": {
-      "build": "node ./scripts/clean.mjs && ncc build src/index.ts -o dist && babel dist --out-dir dist",
-      "clean": "node ./scripts/clean.mjs",
-      "clean:all": "npm run clean && (rm -r ./node_modules || true)",
-      "test": "node --test tests/*.cjs"
-    },
+  "scripts": {
+    "build": "node ./scripts/clean.mjs && ncc build src/index.ts -o dist && babel dist --out-dir dist",
+    "clean": "node ./scripts/clean.mjs",
+    "clean:all": "npm run clean && (rm -r ./node_modules || true)",
+    "test": "node --test tests/*.cjs"
+  },
   "devDependencies": {
     "@babel/cli": "^7.22.15",
     "@babel/core": "^7.22.20",
@@ -36,7 +36,7 @@
     "promise-deferred": "^2.0.4",
     "winston": "^3.17.0",
     "winston-daily-rotate-file": "^4.7.1",
-    "ws": "^8.14.1"
+    "ws": "^8.23.1"
   },
   "packageManager": "pnpm@12.6.0"
 }

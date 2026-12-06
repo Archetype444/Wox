@@ -41,12 +41,14 @@ class CurrentConnectionTest(unittest.IsolatedAsyncioTestCase):
         await asyncio.sleep(0)
         self.assertFalse(invoke.done())
         self.assertEqual(close_current_connection(original), False)
-        waiting_for_response.pop(sent[0]["Id"]).set_result(None)
+        # The current connection also receives log packets before the request.
+        request = next(message for message in sent if message.get("Method") == "HideApp")
+        waiting_for_response.pop(request["Id"]).set_result(None)
         await invoke
 
         self.assertIs(api, saved)
         self.assertEqual(original.send.await_count, 0)
-        self.assertEqual(sent[0]["Method"], "HideApp")
+        self.assertEqual(sum(message.get("Method") == "HideApp" for message in sent), 1)
 
     async def test_close_fails_a_call_waiting_on_the_current_connection(self):
         ws = AsyncMock()
